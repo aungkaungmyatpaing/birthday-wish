@@ -45,8 +45,10 @@ export default function Home() {
     <main className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden">
       
       {/* Splash Screen */}
-      <div className={`absolute inset-0 flex justify-center items-center z-50 backdrop-blur-md transition-all duration-1000 ${isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
-        <GiftBox onClick={handleOpen} />
+      <div className={`fixed inset-0 flex justify-center items-center z-50 backdrop-blur-md transition-all duration-1000 ${isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+        <div className="-mt-[10vh]"> {/* Slight offset for perfect visual balance */}
+          <GiftBox onClick={handleOpen} />
+        </div>
       </div>
 
       {/* Main Content */}
@@ -86,7 +88,7 @@ export default function Home() {
           </div>
           
           <div className="glass-panel animate-slide-up animation-delay-700 w-full my-4">
-            <VideoPlayer />
+            <VideoPlayer isPlaying={isOpen} />
           </div>
 
           <button 
