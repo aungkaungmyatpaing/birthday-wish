@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #ff4081;
+  --color-brand-accent: #ffd700;
+  
+  --color-bg-gradient-1: #ff9a9e;
+  --color-bg-gradient-2: #fecfef;
+  --color-bg-gradient-3: #a1c4fd;
+  --color-bg-gradient-4: #c2e9fb;
+
+  --font-sans: var(--font-noto), ui-sans-serif, system-ui, sans-serif;
+  --font-padauk: var(--font-padauk), serif;
+  --font-dancing: var(--font-dancing), cursive;
+}
+
+@layer base {
+  body {
+    background: linear-gradient(-45deg, var(--color-bg-gradient-1), var(--color-bg-gradient-2), var(--color-bg-gradient-3), var(--color-bg-gradient-4));
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    @apply min-h-screen text-gray-800 overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/25 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] p-8 text-center w-full;
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 10px rgba(255, 64, 129, 0.8), 0 0 20px rgba(255, 64, 129, 0.5);
+  }
+}
+
+/* Animations that are hard to do in naked tailwind */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulseText {
+  0% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0.8; transform: scale(1); }
+}
+
+.animate-pulse-custom {
+  animation: pulseText 2s infinite;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.animate-wobble {
+  animation: wobble 3s infinite ease-in-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 1s ease-out;
+}
+
+/* Particles Background */
+.particle {
+  position: absolute;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  animation: floatParticle 10s infinite linear;
+}
+
+.particle:nth-child(1) { left: 10%; width: 40px; height: 40px; animation-duration: 25s; animation-delay: 0s; }
+.particle:nth-child(2) { left: 30%; width: 25px; height: 25px; animation-duration: 20s; animation-delay: 2s; }
+.particle:nth-child(3) { left: 50%; width: 15px; height: 15px; animation-duration: 15s; animation-delay: 4s; }
+.particle:nth-child(4) { left: 70%; width: 50px; height: 50px; animation-duration: 30s; animation-delay: 1s; }
+.particle:nth-child(5) { left: 85%; width: 30px; height: 30px; animation-duration: 22s; animation-delay: 3s; }
+.particle:nth-child(6) { left: 20%; width: 35px; height: 35px; animation-duration: 28s; animation-delay: 5s; }
+
+@keyframes floatParticle {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-100px) scale(1); opacity: 0; }
+}
