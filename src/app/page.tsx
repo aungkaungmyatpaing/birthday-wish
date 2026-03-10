@@ -77,7 +77,7 @@ export default function Home() {
               To a Very Special Person,
             </h3>
             <p className="text-lg leading-relaxed text-gray-800 mb-4 font-sans">
-              May your day be filled with joy, laughter, and unforgettable moments. You bring so much light into the lives of those around you. Here's to dancing, celebrating, and making more beautiful memories together!
+              Happy Birthday, Ma Gyi! You’re becoming even more charming and beautiful every single day. Hope your day is as bright as your smile. 🩷🩷
             </p>
             <p className="font-dancing text-3xl text-brand-primary text-right mt-6">
               - With Lots of Love
