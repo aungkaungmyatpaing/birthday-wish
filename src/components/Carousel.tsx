@@ -17,7 +17,7 @@ export default function Carousel() {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % IMAGES.length);
-    }, 5000);
+    }, 5000); // 5 seconds per slide
     return () => clearInterval(timer);
   }, []);
 

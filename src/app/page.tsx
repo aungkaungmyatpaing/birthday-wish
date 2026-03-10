@@ -5,6 +5,7 @@ import confetti from 'canvas-confetti';
 import GiftBox from '@/components/GiftBox';
 import Carousel from '@/components/Carousel';
 import QRModal from '@/components/QRModal';
+import VideoPlayer from '@/components/VideoPlayer';
 
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
@@ -68,11 +69,11 @@ export default function Home() {
 
         <div className="w-full flex gap-8 flex-col items-center">
           
-          <div className="glass-panel">
+          <div className="glass-panel w-full">
             <Carousel />
           </div>
 
-          <div className="glass-panel animate-slide-up animation-delay-500">
+          <div className="glass-panel animate-slide-up animation-delay-500 w-full">
             <h3 className="font-dancing text-4xl md:text-5xl text-brand-primary mb-4">
               To a Very Special Person,
             </h3>
@@ -82,6 +83,10 @@ export default function Home() {
             <p className="font-dancing text-3xl text-brand-primary text-right mt-6">
               - With Lots of Love
             </p>
+          </div>
+          
+          <div className="glass-panel animate-slide-up animation-delay-700 w-full my-4">
+            <VideoPlayer />
           </div>
 
           <button 
